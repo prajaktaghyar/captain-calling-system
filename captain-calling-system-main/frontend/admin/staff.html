@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff &amp; Availability — Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css?v=2">
+    <style>
+    :root{--g-bg:#eef7f0;--g-card:#fff;--g-ink:#0f2a1b;--g-soft:#dcf5e3;--g-line:#bfe3ca;--g:#0b7a3e;--mint:#7cff9b}
+    html.sg-dark{--g-bg:#0a1710;--g-card:#11241a;--g-ink:#e6f5ea;--g-soft:#173524;--g-line:#24492f;--g:#4fd88a}
+    html,html body{background:var(--g-bg)!important;color:var(--g-ink)}
+    html .sg-navbar{background:#0d3b22!important;color:#fff}
+    html .sg-logo-mark,html .sg-logo-mark-sm{background:var(--mint);color:#0d3b22}
+    #admin-page-content{color:var(--g-ink)}
+    #admin-page-content .card{background:var(--g-card);color:var(--g-ink);border:1px solid var(--g-line);border-radius:1.25rem}
+    #admin-page-content .btn-mint,#admin-page-content .btn-dark{background:#0b7a3e;border-color:#0b7a3e;color:#fff}
+    #admin-page-content .meter{display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(120deg,#0d3b22,#0b7a3e);color:#fff;border-radius:1.25rem;overflow:hidden}
+    .meter>div{padding:1.25rem;border-left:1px solid #ffffff2e}
+    .meter b{display:block;font-size:2.75rem;line-height:1;color:var(--mint);font-variant-numeric:tabular-nums}
+    #admin-page-content .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;background:var(--g-soft);border-radius:1.25rem;padding:1.25rem 1.25rem 1.25rem 2.5rem}
+    .steps li{padding-right:.5rem}
+    .steps li::marker{color:var(--g);font-weight:800}
+    #table-devices-list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(22rem,100%),1fr));gap:1rem!important;padding:0}
+    #table-devices-list>.text-center{grid-column:1/-1}
+    #table-devices-list>.card{border-left:.5rem solid var(--g-line)!important}
+    #table-devices-list>.card:has(.bg-success){border-left-color:var(--g)!important}
+    #table-devices-list>.card.border-warning{border-color:#d99a1c!important}
+    #table-devices-list>.card.border-danger{border-color:#d63a3a!important;box-shadow:0 0 0 4px #d63a3a40}
+    #table-devices-list .badge.bg-success,#table-devices-list .badge.bg-primary{background:var(--g-soft)!important;color:var(--g)}
+    #table-devices-list .row>*{width:100%}
+    @media (max-width:640px){#admin-page-content .meter{grid-template-columns:1fr 1fr}#admin-page-content .steps{grid-template-columns:1fr}}
+    /* fluid sizing: scales from phone to desktop */
+    #admin-page-content{max-width:1200px!important;padding-inline:clamp(.75rem,3vw,1.5rem);overflow-wrap:anywhere}
+    #admin-page-content h1{font-size:clamp(1.75rem,1.2rem + 2.4vw,2.75rem)}
+    .meter>div{min-width:0}
+    #admin-page-content .meter>div{padding:clamp(.75rem,2vw,1.25rem)}
+    .meter b{font-size:clamp(2rem,1.3rem + 2.6vw,3rem)}
+    .meter span{font-size:clamp(.8rem,.75rem + .25vw,.95rem)}
+    #table-devices-list{grid-template-columns:repeat(auto-fill,minmax(min(22rem,100%),1fr))}
+    #table-devices-list>*{min-width:0}
+    #table-devices-list .card-body{padding:clamp(1rem,2.5vw,1.5rem)}
+    @media (max-width:860px){#admin-page-content .steps{grid-template-columns:1fr}}
+    @media (max-width:640px){
+      #admin-page-content>.d-flex>.btn{width:100%}
+      #admin-page-content .btn{min-height:2.75rem}
+      #admin-page-content .form-control,#admin-page-content .form-select{min-height:2.75rem;font-size:16px}
+      #table-devices-list .card-body>div:first-child>.btn{width:100%}
+      #table-devices-list .card-body>div:first-child>div{width:100%}
+    }
+    /* restaurant: awning, menu lettering, table cards */
+    #admin-page-content h1,#admin-page-content h2,.meter b{font-family:Georgia,"Times New Roman",serif}
+    #admin-page-content::before{content:"";display:block;height:2.25rem;margin-bottom:1.5rem;background:repeating-linear-gradient(90deg,#0b7a3e 0 2.5rem,#f7f3e8 2.5rem 5rem);mask:radial-gradient(1.25rem at 50% 0,#000 98%,#0000) 0 100%/2.5rem 1.25rem repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 1.25rem) no-repeat}
+    #table-devices-list>.card{outline:1px solid var(--g-line);outline-offset:-.45rem;border-radius:.6rem!important}
+        /* staff page */
+    #admin-page-content h1{margin-bottom:1.5rem}
+    #admin-page-content .card-header,#admin-page-content .bg-light,#admin-page-content .table{background:var(--g-card)!important;color:var(--g-ink);--bs-table-bg:var(--g-card);--bs-table-color:var(--g-ink);--bs-table-hover-bg:var(--g-soft);--bs-table-hover-color:var(--g-ink)}
+    #admin-page-content .card-header{padding:1rem 1.25rem}
+    #admin-page-content .table th{background:var(--g-soft);color:var(--g-ink)}
+    #admin-page-content .table td,#admin-page-content .table th{padding:.85rem;border-color:var(--g-line);vertical-align:middle}
+    html .btn-primary,html .btn-success{background:#0b7a3e;border-color:#0b7a3e;color:#fff}
+    html .modal-content{background:var(--g-card);color:var(--g-ink)}
+    @media (max-width:860px){
+      #staff-table-body,#staff-table-body tr,#staff-table-body td{display:block}
+      #admin-page-content thead{display:none}
+      #staff-table-body tr{border-bottom:3px solid var(--g-line);padding:.5rem 0}
+      #admin-page-content #staff-table-body td{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;border:0;padding:.35rem 1rem}
+      #staff-table-body td::before{font-weight:700}
+      #staff-table-body td[colspan]::before{content:none}
+      #staff-table-body td:nth-child(1)::before{content:"Username"}#staff-table-body td:nth-child(2)::before{content:"Name"}#staff-table-body td:nth-child(3)::before{content:"Role"}#staff-table-body td:nth-child(4)::before{content:"Working hours"}#staff-table-body td:nth-child(5)::before{content:"Break time"}#staff-table-body td:nth-child(6)::before{content:"Avg response"}#staff-table-body td:nth-child(7)::before{content:"Status"}#staff-table-body td:nth-child(8)::before{content:"Action"}
+    }
+    </style>
+</head>
+<body>
+    <div id="admin-shell-mount"></div>
+
+    <div id="admin-page-content" class="container pb-5 d-none" style="max-width: 1200px;">
+        <h1 class="sg-display">Our Team</h1>
+        <div class="card shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <span class="fw-semibold">Staff &amp; Availability</span>
+                <button class="btn btn-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#add-staff-collapse" aria-expanded="false" aria-controls="add-staff-collapse">
+                    + Add Captain
+                </button>
+            </div>
+
+            <!-- Collapsible Add Captain Form -->
+            <div class="collapse border-bottom bg-light" id="add-staff-collapse">
+                <div class="card-body">
+                    <form id="add-staff-form" class="row g-2 align-items-end">
+                        <div class="col-md-2">
+                            <label for="staff-username" class="form-label small mb-1">Username</label>
+                            <input type="text" id="staff-username" class="form-control form-control-sm" minlength="3" maxlength="50" required placeholder="e.g. captain1">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="staff-full-name" class="form-label small mb-1">Full Name</label>
+                            <input type="text" id="staff-full-name" class="form-control form-control-sm" minlength="2" maxlength="120" required placeholder="e.g. Alice Sharma">
+                        </div>
+                        <div class="col-md-2">
+                            <label for="staff-email" class="form-label small mb-1">Email (optional)</label>
+                            <input type="text" id="staff-email" class="form-control form-control-sm" maxlength="120" placeholder="alice@restaurant.local">
+                        </div>
+                        <div class="col-md-2">
+                            <label for="staff-role" class="form-label small mb-1">Role</label>
+                            <select id="staff-role" class="form-select form-select-sm" required>
+                                <option value="captain">Captain</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="staff-password" class="form-label small mb-1">Password (min 8)</label>
+                            <input type="password" id="staff-password" class="form-control form-control-sm" minlength="8" required>
+                        </div>
+                        <div class="col-md-1">
+                            <button type="submit" class="btn btn-success btn-sm w-100">Add</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Username</th>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Working Hours</th>
+                            <th>Break Time</th>
+                            <th>Avg Response</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="staff-table-body">
+                        <tr><td colspan="8" class="text-center text-muted py-3">Loading staff...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Staff Modal -->
+    <div class="modal fade" id="edit-staff-modal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="edit-staff-form">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Edit Staff Account</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="edit-staff-id">
+                        <div class="mb-2">
+                            <label class="form-label small text-muted mb-1">Username</label>
+                            <input type="text" id="edit-staff-username" class="form-control form-control-sm" disabled>
+                        </div>
+                        <div class="mb-2">
+                            <label for="edit-staff-full-name" class="form-label small mb-1">Full Name</label>
+                            <input type="text" id="edit-staff-full-name" class="form-control form-control-sm" minlength="2" maxlength="120" required>
+                        </div>
+                        <div class="mb-2">
+                            <label for="edit-staff-role" class="form-label small mb-1">Role</label>
+                            <select id="edit-staff-role" class="form-select form-select-sm" required>
+                                <option value="captain">Captain</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Staff Confirmation Modal -->
+    <div class="modal fade" id="delete-staff-modal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="delete-staff-form">
+                    <div class="modal-header bg-danger text-white">
+                        <h5 class="modal-title">Delete Staff Member</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="delete-staff-id">
+                        <p class="mb-2">Permanently delete <strong id="delete-staff-label"></strong>?</p>
+                        <p class="small text-muted mb-3">Enter your <strong>admin password</strong> to confirm.</p>
+                        <div id="delete-staff-error" class="alert alert-danger py-1 px-2 small d-none"></div>
+                        <div class="mb-2">
+                            <label for="delete-admin-password" class="form-label small mb-1">Admin Password</label>
+                            <input type="password" id="delete-admin-password" class="form-control form-control-sm" required autocomplete="current-password">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-danger btn-sm">Confirm Delete</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reset Staff Password Modal -->
+    <div class="modal fade" id="reset-pw-modal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="reset-pw-form">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Reset Staff Password</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="reset-pw-user-id">
+                        <p class="mb-2">Set a new password for <strong id="reset-pw-label"></strong>.</p>
+                        <div id="reset-pw-error" class="alert alert-danger py-1 px-2 small d-none"></div>
+                        <div class="mb-2">
+                            <label for="reset-pw-new" class="form-label small mb-1">New Password (min 8 chars)</label>
+                            <input type="password" id="reset-pw-new" class="form-control form-control-sm" minlength="8" required autocomplete="new-password">
+                        </div>
+                        <div class="mb-2">
+                            <label for="reset-pw-admin" class="form-label small mb-1">Your Admin Password (to confirm)</label>
+                            <input type="password" id="reset-pw-admin" class="form-control form-control-sm" required autocomplete="current-password">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-warning btn-sm fw-semibold">Reset Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/vendor/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/api.js?v=2"></script>
+    <script src="/admin/admin_common.js?v=3"></script>
+    <script src="/admin/admin_staff.js"></script>
+</body>
+</html>

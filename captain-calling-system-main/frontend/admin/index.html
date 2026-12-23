@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — Zones &amp; Overview</title>
+    <link rel="stylesheet" href="/static/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css?v=2">
+    <style>
+    :root{--g-bg:#eef7f0;--g-card:#fff;--g-ink:#0f2a1b;--g-soft:#dcf5e3;--g-line:#bfe3ca;--g:#0b7a3e;--mint:#7cff9b}
+    html.sg-dark{--g-bg:#0a1710;--g-card:#11241a;--g-ink:#e6f5ea;--g-soft:#173524;--g-line:#24492f;--g:#4fd88a}
+    html,html body{background:var(--g-bg)!important;color:var(--g-ink)}
+    html .sg-navbar{background:#0d3b22!important;color:#fff}
+    html .sg-logo-mark,html .sg-logo-mark-sm{background:var(--mint);color:#0d3b22}
+    #admin-page-content{color:var(--g-ink)}
+    #admin-page-content .card{background:var(--g-card);color:var(--g-ink);border:1px solid var(--g-line);border-radius:1.25rem}
+    #admin-page-content .btn-mint,#admin-page-content .btn-dark{background:#0b7a3e;border-color:#0b7a3e;color:#fff}
+    /* fluid sizing: scales from phone to desktop */
+    #admin-page-content{max-width:1200px!important;padding-inline:clamp(.75rem,3vw,1.5rem);overflow-wrap:anywhere}
+    #admin-page-content h1{font-size:clamp(1.75rem,1.2rem + 2.4vw,2.75rem)}
+    @media (max-width:640px){
+      #admin-page-content>.d-flex>.btn{width:100%}
+      #admin-page-content .btn{min-height:2.75rem}
+      #admin-page-content .form-control,#admin-page-content .form-select{min-height:2.75rem;font-size:16px}
+    }
+    /* restaurant: awning, menu lettering, table cards */
+    #admin-page-content::before{content:"";display:block;height:2.25rem;margin-bottom:1.5rem;background:repeating-linear-gradient(90deg,#0b7a3e 0 2.5rem,#f7f3e8 2.5rem 5rem);mask:radial-gradient(1.25rem at 50% 0,#000 98%,#0000) 0 100%/2.5rem 1.25rem repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 1.25rem) no-repeat}
+        /* overview page */
+    #admin-page-content{--sg-muted:#4d6657}
+    html.sg-dark #admin-page-content{--sg-muted:#9dbba7}
+    #admin-page-content .stat-card{border-top:.5rem solid #0b7a3e}
+    #admin-page-content .stat-value{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,1.3rem + 2.6vw,3rem);color:var(--g)}
+    #admin-page-content .sg-mint-hero-card{background:linear-gradient(135deg,#0d3b22,#0b7a3e);color:#fff;border:0}
+    #admin-page-content .sg-mint-hero-card .sg-arrow{color:#0d3b22}
+    #admin-page-content .sg-gauge-wrap path{stroke:var(--g-line)}
+    #admin-page-content .sg-gauge-wrap #gauge-completed-arc{stroke:var(--g)}
+    #admin-page-content .sg-tick-fill{background-color:#0b7a3e}
+    #admin-page-content .sg-tick-fill-amber{background-color:#d99a1c}
+    #admin-page-content .card-header{background:var(--g-soft);color:var(--g-ink)}
+    #admin-page-content .btn-success{background:#0b7a3e;border-color:#0b7a3e}
+    #admin-page-content .btn-outline-dark{color:var(--g);border-color:var(--g)}
+    #admin-page-content .btn-outline-dark:hover{background:#0b7a3e;color:#fff}
+    @media (max-width:575px){#admin-page-content .row>.col-6{width:100%}#reset-calls-btn,#admin-page-content [data-bs-target="#manage-zones-collapse"]{width:100%}}
+    /* same look as the admin login card */
+    #admin-page-content::before{content:none}
+    #admin-page-content .card{border-radius:1.75rem;overflow:hidden;background:radial-gradient(90% 60% at 50% 0%,var(--g-soft),transparent 100%),var(--g-card)!important;box-shadow:0 8px 28px -12px #0f2a1b26!important}
+    #admin-page-content .hero{text-align:center;margin-bottom:1.5rem}
+    #admin-page-content .hero::before{content:"";display:block;height:3rem;background:repeating-linear-gradient(90deg,#0b7a3e 0 2.5rem,#f7f3e8 2.5rem 5rem);mask:radial-gradient(1.25rem at 50% 0,#000 98%,#0000) 0 100%/2.5rem 1.25rem repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 1.25rem) no-repeat}
+    #admin-page-content .hero .card-body{padding:1.5rem}
+    #admin-page-content #reset-calls-btn,#admin-page-content .btn-dark,#admin-page-content .btn-mint,#admin-page-content .btn-success{border-radius:99px;min-height:3rem;padding-inline:1.75rem;font-weight:700}
+    #admin-page-content .sg-mint-hero-card{background:linear-gradient(135deg,#0d3b22,#0b7a3e)!important}
+    #admin-page-content .form-control,#admin-page-content .form-select{border-radius:.85rem!important;min-height:2.75rem}
+    #admin-page-content .hero .card-body::before{content:"\2727";width:3.25rem;height:3.25rem;border-radius:50%;background:#7cff9b;color:#0f2a1b;display:grid;place-items:center;font-size:1.5rem;order:-1;margin:1rem auto}
+    </style>
+</head>
+<body>
+    <div id="admin-shell-mount"></div>
+
+    <div id="admin-page-content" class="container pb-5 d-none" style="max-width: 1200px;">
+        <!-- Header card, styled like the login -->
+        <div class="card hero">
+            <div class="card-body">
+                <h1 class="sg-display mb-1">Today on the Floor</h1>
+                <div id="stats-reset-note" class="small sg-muted mb-3">Showing all calls</div>
+                <button type="button" id="reset-calls-btn" class="btn btn-outline-danger">
+                    Reset Daily Calls
+                </button>
+            </div>
+        </div>
+
+        <!-- Reference-Style KPI Row: Tick Bars + Arc Gauge + Glowing Mint Insight Card -->
+        <div class="row g-3 mb-5">
+            <!-- Total Calls -->
+            <div class="col-6 col-lg-3">
+                <div class="card stat-card sg-lift h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <span class="stat-label">Total Calls</span>
+                            <span class="sg-arrow" aria-hidden="true" style="width:24px;height:24px;font-size:0.75rem;">&#8599;</span>
+                        </div>
+                        <div class="my-2">
+                            <div id="stat-total-requests" class="stat-value">0</div>
+                            <div id="stat-tables-summary" class="small sg-muted mt-1">0 active tables</div>
+                        </div>
+                        <div class="sg-tick-bar">
+                            <div id="tick-total" class="sg-tick-fill sg-tick-fill-mint" style="width: 12%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pending Calls -->
+            <div class="col-6 col-lg-3">
+                <div class="card stat-card sg-lift h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <span class="stat-label">Pending</span>
+                            <span class="badge bg-warning">Waiting</span>
+                        </div>
+                        <div class="my-2">
+                            <div id="stat-pending-requests" class="stat-value">0</div>
+                            <div class="small sg-muted mt-1">Accepted: <strong id="stat-accepted-requests">0</strong></div>
+                        </div>
+                        <div class="sg-tick-bar">
+                            <div id="tick-pending" class="sg-tick-fill sg-tick-fill-amber" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completed Arc Gauge -->
+            <div class="col-6 col-lg-3">
+                <div class="card stat-card sg-lift h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <span class="stat-label">Completed</span>
+                            <span class="badge bg-success" id="stat-completed-requests">0</span>
+                        </div>
+                        <div class="sg-gauge-wrap">
+                            <svg viewBox="0 0 120 68" width="112" height="62" aria-label="Completion rate">
+                                <path d="M 10 58 A 50 50 0 0 1 110 58" fill="none" stroke="#E6EAE7" stroke-width="9" stroke-linecap="round"/>
+                                <path id="gauge-completed-arc" d="M 10 58 A 50 50 0 0 1 110 58" fill="none" stroke="#0F1110" stroke-width="9" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157" style="transition: stroke-dashoffset 480ms cubic-bezier(0.2,0,0,1);"/>
+                            </svg>
+                            <div class="sg-gauge-text" id="gauge-completed-pct">0%</div>
+                        </div>
+                        <div class="small sg-muted text-center">Completion rate</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Signature Glowing Mint Insight Card -->
+            <div class="col-6 col-lg-3">
+                <div class="card sg-mint-hero-card sg-lift h-100">
+                    <div class="card-body d-flex flex-column justify-content-between position-relative" style="z-index: 1;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="small fw-bold">&#9889; Floor Insights</span>
+                            <a href="/admin/staff.html" class="sg-arrow text-decoration-none" style="width:26px;height:26px;font-size:0.8rem;background:rgba(255,255,255,0.75);">&#8599;</a>
+                        </div>
+                        <div class="my-2">
+                            <div class="fs-5 fw-bold lh-sm" id="insight-online-line">0 captains online</div>
+                            <div class="small mt-1 opacity-75" id="stat-staff-summary">0 staff registered</div>
+                        </div>
+                        <div class="small fw-semibold" id="insight-avg-response">Avg response: —</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Zones & Attending Captains (Main Page Focus) -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <h4 class="fw-bold mb-0" style="letter-spacing:-0.02em;">Zones &amp; Attending Captains</h4>
+            <button class="btn btn-dark btn-sm px-3 py-2" type="button" data-bs-toggle="collapse" data-bs-target="#manage-zones-collapse" aria-expanded="false">
+                Manage Zones &amp; Tables
+            </button>
+        </div>
+
+        <!-- Collapsible Zone & Table Manager -->
+        <div class="collapse mb-4" id="manage-zones-collapse">
+            <div class="row g-3">
+                <div class="col-lg-5">
+                    <div class="card h-100">
+                        <div class="card-header fw-bold">Add / Edit Zones</div>
+                        <div class="card-body">
+                            <form id="add-zone-form" class="d-flex gap-2 mb-3">
+                                <input type="text" id="new-zone-name" class="form-control form-control-sm" placeholder="e.g. Zone 3 or Patio" required maxlength="80">
+                                <button type="submit" class="btn btn-mint btn-sm text-nowrap px-3">Add Zone</button>
+                            </form>
+                            <div id="zones-manage-list" class="d-flex flex-column gap-2">
+                                <div class="sg-muted small">No zones yet.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="card h-100">
+                        <div class="card-header fw-bold">Tables &amp; Quick Zone Assignment</div>
+                        <div class="card-body">
+                            <!-- Step 1: Bulk add tables by count -->
+                            <form id="bulk-add-tables-form" class="row g-2 align-items-end mb-3 pb-3 border-bottom">
+                                <div class="col-sm-7">
+                                    <label for="bulk-table-count" class="form-label small fw-semibold mb-1">Number of tables</label>
+                                    <input type="number" id="bulk-table-count" class="form-control form-control-sm" min="1" max="100" value="5" required>
+                                </div>
+                                <div class="col-sm-5">
+                                    <button type="submit" class="btn btn-success btn-sm w-100 py-2">+ Add Tables</button>
+                                </div>
+                            </form>
+
+                            <!-- Step 2: Big 2-per-row table selector -->
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                                <span class="small fw-semibold">Select tables to assign:</span>
+                                <div class="btn-group btn-group-sm">
+                                    <button type="button" id="select-all-tables-btn" class="btn btn-outline-dark">Select All</button>
+                                    <button type="button" id="clear-tables-btn" class="btn btn-outline-dark">Clear</button>
+                                </div>
+                            </div>
+
+                            <div id="tables-checkbox-grid" class="row g-2 mb-3">
+                                <div class="col-12 sg-muted small">Loading tables...</div>
+                            </div>
+
+                            <form id="bulk-assign-form" class="row g-2 align-items-end">
+                                <div class="col-sm-7">
+                                    <label for="bulk-target-zone" class="form-label small fw-semibold mb-1">Assign selected tables to zone</label>
+                                    <select id="bulk-target-zone" class="form-select form-select-sm">
+                                        <option value="">— No Zone —</option>
+                                    </select>
+                                </div>
+                                <div class="col-sm-5">
+                                    <button type="submit" id="bulk-assign-btn" class="btn btn-dark btn-sm w-100 py-2">Assign Selected</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Zones Cards Grid -->
+        <div id="zones-grid" class="row g-3">
+            <div class="col-12 text-center sg-muted py-4">Loading zones...</div>
+        </div>
+    </div>
+
+    <script src="/static/vendor/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/api.js?v=2"></script>
+    <script src="/admin/admin_common.js?v=3"></script>
+    <script src="/admin/admin_zones.js"></script>
+</body>
+</html>

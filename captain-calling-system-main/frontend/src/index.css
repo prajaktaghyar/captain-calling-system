@@ -1,0 +1,76 @@
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap");
+@import "tailwindcss";
+
+/* Green restaurant theme. Colors follow the device; [data-theme] overrides. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#eef7f0,#0a1710);
+  --surface:light-dark(#ffffff,#11241a);
+  --sunken:light-dark(#f4faf5,#0d1d14);
+  --line:light-dark(#bfe3ca,#24492f);
+  --text:light-dark(#0f2a1b,#e6f5ea);
+  --muted:light-dark(#4d6657,#9dbba7);
+  --accent:light-dark(#0b7a3e,#4fd88a);
+  --on-accent:light-dark(#ffffff,#0a1710);
+  --brand:light-dark(#0d3b22,#0d3b22);
+  --gold:#7cff9b;
+  --wait:light-dark(#8f5600,#ffc233);
+  --late:light-dark(#c01f4a,#ff7d9c);
+  --busy:light-dark(#1d5fa8,#8cc4ff);
+  --done:light-dark(#0d7550,#55d9a2);
+  --display:Georgia,"Times New Roman",serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+body{background:var(--bg);color:var(--text);font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--display);letter-spacing:-.02em}
+h1{font-size:2.25rem;font-weight:800;line-height:1.1}
+h2{font-size:1.2rem;font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.topbar{background:var(--brand);color:#fff}
+.topbar::after{content:"";display:block;height:.6rem;background:repeating-linear-gradient(90deg,#0b7a3e 0 2rem,#f7f3e8 2rem 4rem)}
+.topbar .btn.ghost{color:#fff;border-color:#ffffff55}
+.dock{position:fixed;inset:auto 0 0;z-index:10;display:flex;gap:.25rem;overflow-x:auto;background:var(--brand);padding:.5rem .5rem max(.5rem,env(safe-area-inset-bottom))}
+@media (min-width:768px){.dock{position:static;max-width:80rem;margin:0 auto;padding:0 2rem;gap:.15rem}}
+
+@layer components{
+  .card{background:var(--surface);border-radius:1.5rem;padding:1.5rem}
+  .input{width:100%;min-width:0;min-height:3rem;border-radius:.5rem;border:2px solid var(--line);background:var(--sunken);color:var(--text);padding:.5rem .8rem}
+  .input:focus{border-color:var(--accent)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.75rem;border-radius:99px;border:2px solid transparent;padding:.5rem 1.25rem;font-weight:700;background:var(--accent);color:var(--on-accent);cursor:pointer}
+  .btn:hover{filter:brightness(1.12)}
+  .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.45}
+  .btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+  .btn.red{background:transparent;color:var(--late);border-color:currentColor}
+  .nav{display:flex;align-items:center;gap:.5rem;padding:.7rem .9rem;color:#dcf5e3;white-space:nowrap;font-weight:600;font-size:.92rem;border-radius:99px;cursor:pointer}
+  .nav:hover{background:#ffffff1f}
+  .nav[aria-current=page]{background:var(--gold);color:#0f2a1b}
+  @media (min-width:768px){.nav{border-radius:1rem 1rem 0 0}.nav[aria-current=page]{background:var(--bg);color:var(--text)}}
+  @media (max-width:767px){.nav{flex-direction:column;gap:.2rem;font-size:.7rem;min-width:4.5rem;border-radius:.9rem;padding:.45rem .5rem}}
+  .pill{display:inline-flex;align-items:center;gap:.4rem;border-radius:99px;padding:.2rem .7rem;font-size:.8rem;font-weight:700;color:var(--tone,var(--muted));background:color-mix(in srgb,var(--tone,var(--muted)) 14%,var(--surface))}
+  .pill::before{content:"";width:.5rem;height:.5rem;border-radius:99px;background:currentColor}
+  /* order slip: colored head, torn bottom edge */
+  .ticket{display:flex;flex-direction:column;gap:1rem;border-radius:.4rem .4rem 0 0;border-top:.75rem solid var(--tone);padding-bottom:2rem;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% / 1.1rem 100%;animation:arrive .25s ease-out}
+  .token{display:grid;place-items:center;min-width:5.25rem;height:5.25rem;padding:0 .5rem;border-radius:99px;background:var(--tone);color:var(--surface);font-family:var(--display);font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums}
+  .ticket.late .token{animation:ring 1.6s infinite}
+}
+@keyframes arrive{from{opacity:0;transform:translateY(-10px)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 var(--tone)}100%{box-shadow:0 0 0 .8rem transparent}}
+
+table{width:100%;text-align:left;font-size:.9rem}
+th{padding:.7rem .75rem;font-weight:700;color:var(--muted);border-bottom:2px solid var(--text)}
+td{padding:.65rem .75rem;border-top:1px solid var(--line)}
+/* phones: each row becomes a labelled block */
+@media (max-width:640px){
+  thead{display:none} table,tbody,tr,td{display:block}
+  tr{border-bottom:1px solid var(--line);padding:.5rem 0}
+  td{display:flex;justify-content:space-between;align-items:center;gap:1rem;border:0;padding:.3rem 0}
+  td::before{content:attr(data-label);color:var(--muted)}
+  td .input{max-width:11rem}
+}
+.recharts-default-tooltip{background:var(--surface)!important;border-color:var(--line)!important;border-radius:10px}
+.recharts-tooltip-item{color:var(--text)!important}
+.recharts-cartesian-axis-tick-value{fill:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

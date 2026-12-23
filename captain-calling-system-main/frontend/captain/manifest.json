@@ -1,0 +1,8 @@
+{
+  "name": "Waiter Calling System — Captain Dashboard",
+  "short_name": "Captain",
+  "start_url": "/captain/",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#0d6efd"
+}

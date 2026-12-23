@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Devices (ESP32) — Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css?v=3">
+    <style>
+    :root{--g-bg:#eef7f0;--g-card:#fff;--g-ink:#0f2a1b;--g-soft:#dcf5e3;--g-line:#bfe3ca;--g:#0b7a3e;--mint:#7cff9b}
+    html.sg-dark{--g-bg:#0a1710;--g-card:#11241a;--g-ink:#e6f5ea;--g-soft:#173524;--g-line:#24492f;--g:#4fd88a}
+    html,html body{background:var(--g-bg)!important;color:var(--g-ink)}
+    html .sg-navbar{background:#0d3b22!important;color:#fff}
+    html .sg-logo-mark,html .sg-logo-mark-sm{background:var(--mint);color:#0d3b22}
+    #admin-page-content{color:var(--g-ink)}
+    #admin-page-content .card{background:var(--g-card);color:var(--g-ink);border:1px solid var(--g-line);border-radius:1.25rem}
+    #admin-page-content .btn-mint,#admin-page-content .btn-dark{background:#0b7a3e;border-color:#0b7a3e;color:#fff}
+    #admin-page-content .meter{display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(120deg,#0d3b22,#0b7a3e);color:#fff;border-radius:1.25rem;overflow:hidden}
+    .meter>div{padding:1.25rem;border-left:1px solid #ffffff2e}
+    .meter b{display:block;font-size:2.75rem;line-height:1;color:var(--mint);font-variant-numeric:tabular-nums}
+    #admin-page-content .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;background:var(--g-soft);border-radius:1.25rem;padding:1.25rem 1.25rem 1.25rem 2.5rem}
+    .steps li{padding-right:.5rem}
+    .steps li::marker{color:var(--g);font-weight:800}
+    #table-devices-list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(22rem,100%),1fr));gap:1rem!important;padding:0}
+    #table-devices-list>.text-center{grid-column:1/-1}
+    #table-devices-list>.card{border-left:.5rem solid var(--g-line)!important}
+    #table-devices-list>.card:has(.bg-success){border-left-color:var(--g)!important}
+    #table-devices-list>.card.border-warning{border-color:#d99a1c!important}
+    #table-devices-list>.card.border-danger{border-color:#d63a3a!important;box-shadow:0 0 0 4px #d63a3a40}
+    #table-devices-list .badge.bg-success,#table-devices-list .badge.bg-primary{background:var(--g-soft)!important;color:var(--g)}
+    #table-devices-list .row>*{width:100%}
+    @media (max-width:640px){#admin-page-content .meter{grid-template-columns:1fr 1fr}#admin-page-content .steps{grid-template-columns:1fr}}
+    /* fluid sizing: scales from phone to desktop */
+    #admin-page-content{max-width:1200px!important;padding-inline:clamp(.75rem,3vw,1.5rem);overflow-wrap:anywhere}
+    #admin-page-content h1{font-size:clamp(1.75rem,1.2rem + 2.4vw,2.75rem)}
+    .meter>div{min-width:0}
+    #admin-page-content .meter>div{padding:clamp(.75rem,2vw,1.25rem)}
+    .meter b{font-size:clamp(2rem,1.3rem + 2.6vw,3rem)}
+    .meter span{font-size:clamp(.8rem,.75rem + .25vw,.95rem)}
+    #table-devices-list{grid-template-columns:repeat(auto-fill,minmax(min(22rem,100%),1fr))}
+    #table-devices-list>*{min-width:0}
+    #table-devices-list .card-body{padding:clamp(1rem,2.5vw,1.5rem)}
+    @media (max-width:860px){#admin-page-content .steps{grid-template-columns:1fr}}
+    @media (max-width:640px){
+      #admin-page-content>.d-flex>.btn{width:100%}
+      #admin-page-content .btn{min-height:2.75rem}
+      #admin-page-content .form-control,#admin-page-content .form-select{min-height:2.75rem;font-size:16px}
+      #table-devices-list .card-body>div:first-child>.btn{width:100%}
+      #table-devices-list .card-body>div:first-child>div{width:100%}
+    }
+    /* restaurant: awning, menu lettering, table cards */
+    #admin-page-content h1,#admin-page-content h2,.meter b{font-family:Georgia,"Times New Roman",serif}
+    #admin-page-content::before{content:"";display:block;height:2.25rem;margin-bottom:1.5rem;background:repeating-linear-gradient(90deg,#0b7a3e 0 2.5rem,#f7f3e8 2.5rem 5rem);mask:radial-gradient(1.25rem at 50% 0,#000 98%,#0000) 0 100%/2.5rem 1.25rem repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 1.25rem) no-repeat}
+    #table-devices-list>.card{outline:1px solid var(--g-line);outline-offset:-.45rem;border-radius:.6rem!important}
+    </style>
+</head>
+<body>
+    <div id="admin-shell-mount"></div>
+
+    <div id="admin-page-content" class="container pb-5 d-none" style="max-width: 1200px;">
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+            <div>
+                <div class="small sg-muted mb-1">The call buttons on your dining tables</div>
+                <h1 class="sg-display mb-0">Table Call Buttons</h1>
+            </div>
+            <button type="button" class="btn btn-mint btn-sm px-3 py-2" data-bs-toggle="collapse" data-bs-target="#add-device-collapse" aria-expanded="false" aria-controls="add-device-collapse">
+                + Add a button
+            </button>
+        </div>
+
+        <div class="meter mb-4"><div><b id="td-stat-total">0</b><span>Call buttons</span></div><div><b id="td-stat-online">0</b><span>Ready for guests</span></div><div><b id="td-stat-assigned">0</b><span>Placed on tables</span></div><div><b id="td-stat-unassigned">0</b><span>Need a table</span></div></div>
+
+        <ol class="steps mb-4">
+            <li>Power on a new call button. It appears below by itself.</li>
+            <li>Press <strong>any key</strong> on it. It turns red and shows <strong>Just pressed!</strong></li>
+            <li>Choose the dining table it sits on and select <strong>Save / Assign</strong>.</li>
+        </ol>
+
+        <!-- Collapsible Manual Add Form -->
+        <div class="collapse mb-4" id="add-device-collapse">
+            <div class="card shadow-sm">
+                <div class="card-header fw-semibold">Pre-Register ESP32 Device</div>
+                <div class="card-body">
+                    <form id="manual-device-form" class="row g-3 align-items-end">
+                        <div class="col-md-4">
+                            <label for="manual-device-uid" class="form-label small fw-semibold mb-1">Device ID / MAC Address</label>
+                            <input type="text" id="manual-device-uid" class="form-control font-monospace text-uppercase" placeholder="A4:CF:12:34:56:78" maxlength="64" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="manual-device-label" class="form-label small fw-semibold mb-1">Label (Optional)</label>
+                            <input type="text" id="manual-device-label" class="form-control" placeholder="e.g. Window Box #1" maxlength="100">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="manual-device-table" class="form-label small fw-semibold mb-1">Assign Table (Optional)</label>
+                            <select id="manual-device-table" class="form-select">
+                                <option value="">— Unassigned —</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-dark w-100">Add Device</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Devices -->
+        <h2 class="h4 mb-1">On the floor</h2>
+        <p class="small sg-muted mb-3">Assigning a new device to an already-linked table replaces the old one.</p>
+        <div id="table-devices-list">
+            <div class="text-center sg-muted py-4">Loading table devices...</div>
+        </div>
+    </div>
+
+    <script src="/static/vendor/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/api.js?v=2"></script>
+    <script src="/admin/admin_common.js?v=3"></script>
+    <script src="/admin/admin_table_devices.js?v=1"></script>
+</body>
+</html>

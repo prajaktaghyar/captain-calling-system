@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devices — Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css?v=2">
+    <style>
+    :root{--g-bg:#eef7f0;--g-card:#fff;--g-ink:#0f2a1b;--g-soft:#dcf5e3;--g-line:#bfe3ca;--g:#0b7a3e;--mint:#7cff9b}
+    html.sg-dark{--g-bg:#0a1710;--g-card:#11241a;--g-ink:#e6f5ea;--g-soft:#173524;--g-line:#24492f;--g:#4fd88a}
+    html,html body{background:var(--g-bg)!important;color:var(--g-ink)}
+    html .sg-navbar{background:#0d3b22!important;color:#fff}
+    html .sg-logo-mark,html .sg-logo-mark-sm{background:var(--mint);color:#0d3b22}
+    #admin-page-content{color:var(--g-ink)}
+    #admin-page-content .card{background:var(--g-card);color:var(--g-ink);border:1px solid var(--g-line);border-radius:1.25rem}
+    #admin-page-content .btn-mint,#admin-page-content .btn-dark{background:#0b7a3e;border-color:#0b7a3e;color:#fff}
+    /* fluid sizing: scales from phone to desktop */
+    #admin-page-content{max-width:1200px!important;padding-inline:clamp(.75rem,3vw,1.5rem);overflow-wrap:anywhere}
+    #admin-page-content h1{font-size:clamp(1.75rem,1.2rem + 2.4vw,2.75rem)}
+    @media (max-width:640px){
+      #admin-page-content>.d-flex>.btn{width:100%}
+      #admin-page-content .btn{min-height:2.75rem}
+      #admin-page-content .form-control,#admin-page-content .form-select{min-height:2.75rem;font-size:16px}
+    }
+    /* restaurant: awning, menu lettering, table cards */
+    #admin-page-content::before{content:"";display:block;height:2.25rem;margin-bottom:1.5rem;background:repeating-linear-gradient(90deg,#0b7a3e 0 2.5rem,#f7f3e8 2.5rem 5rem);mask:radial-gradient(1.25rem at 50% 0,#000 98%,#0000) 0 100%/2.5rem 1.25rem repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 1.25rem) no-repeat}
+        /* devices page */
+    #admin-page-content h1{margin-bottom:1.5rem}
+    #admin-page-content .card{overflow:hidden}
+    #admin-page-content .card-header{background:var(--g-soft)!important;color:var(--g-ink);padding:1rem 1.25rem}
+    #admin-page-content .table{--bs-table-bg:var(--g-card);--bs-table-color:var(--g-ink);--bs-table-hover-bg:var(--g-soft);--bs-table-hover-color:var(--g-ink)}
+    #admin-page-content .table th{background:var(--g-soft);color:var(--g-ink)}
+    #admin-page-content .table td,#admin-page-content .table th{padding:.85rem;border-color:var(--g-line);vertical-align:middle}
+    #admin-page-content .text-muted{color:var(--g-ink)!important;opacity:.75}
+    #admin-page-content .btn-primary{background:#0b7a3e;border-color:#0b7a3e;color:#fff}
+    #admin-page-content .form-check-input:checked{background-color:#0b7a3e;border-color:#0b7a3e}
+    #admin-page-content .sg-mint-hero-card{background:#0d3b22;color:#fff}
+    #generated-code-value{color:#7cff9b;letter-spacing:.15em}
+    @media (max-width:640px){
+      #devices-table-body,#devices-table-body tr,#devices-table-body td{display:block}
+      #admin-page-content thead{display:none}
+      #devices-table-body tr{border-bottom:3px solid var(--g-line);padding:.5rem 0}
+      #admin-page-content #devices-table-body td{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;border:0;padding:.35rem 1rem}
+      #devices-table-body td::before{font-weight:700}
+      #devices-table-body td[colspan]::before{content:none}
+      #devices-table-body td:nth-child(1)::before{content:"Device name"}#devices-table-body td:nth-child(2)::before{content:"Authorized"}#devices-table-body td:nth-child(3)::before{content:"Last login"}#devices-table-body td:nth-child(4)::before{content:"Status"}#devices-table-body td:nth-child(5)::before{content:"Action"}
+    }
+    </style>
+</head>
+<body>
+    <div id="admin-shell-mount"></div>
+
+    <div id="admin-page-content" class="container pb-5 d-none" style="max-width: 1200px;">
+        <h1 class="sg-display">Staff Phones</h1>
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-white fw-semibold">Smartphone Authorization Rule</div>
+                    <div class="card-body">
+                        <p class="small text-muted mb-3">
+                            Authorize each captain's smartphone once using a one-time code. Once paired, they never need to authorize again unless revoked.
+                        </p>
+                        <form id="device-rule-form">
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="net-require-device">
+                                <label class="form-check-label small fw-semibold" for="net-require-device">
+                                    Require one-time authorized smartphone for captain login
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-dark btn-sm w-100">Save Setting</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white fw-semibold">Generate One-Time Password</div>
+                    <div class="card-body">
+                        <form id="pairing-code-form">
+                            <div class="mb-2">
+                                <label for="pair-device-name" class="form-label small mb-1">Phone / Captain Label</label>
+                                <input type="text" id="pair-device-name" class="form-control form-control-sm" minlength="2" maxlength="120" required placeholder="e.g. Alice's Phone">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-sm w-100">Generate One-Time Code</button>
+                        </form>
+                        <div id="generated-code-box" class="sg-mint-hero-card rounded-4 p-3 mt-3 mb-0 d-none">
+                            <div class="small fw-semibold">Enter this code once on the captain's phone login page:</div>
+                            <div id="generated-code-value" class="fs-3 fw-bold font-monospace mt-1"></div>
+                            <div id="generated-code-expiry" class="small opacity-75"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white fw-semibold">Authorized Smartphones</div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Device Name</th>
+                                    <th>Authorized</th>
+                                    <th>Last Login</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="devices-table-body">
+                                <tr><td colspan="5" class="text-center text-muted py-3">No authorized smartphones yet.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/vendor/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/api.js?v=2"></script>
+    <script src="/admin/admin_common.js?v=3"></script>
+    <script src="/admin/admin_devices.js"></script>
+</body>
+</html>

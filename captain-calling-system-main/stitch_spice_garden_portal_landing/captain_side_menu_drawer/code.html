@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spice Garden — Captain Side Menu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mint-start': '#7CFF9B',
+        'mint-end': '#C4FFD6',
+        'mint-soft': '#E6F5E4',
+        'mint-text': '#006D31',
+        'success': '#07833E',
+        'warning': '#856F3B',
+        'error': '#BA1A1A',
+        'light-primary': '#0F1110',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7CFF9B',
+        'light-on-primary-container': '#0F1110',
+        'light-secondary-container': '#C4FFD6',
+        'light-on-secondary-container': '#00210A',
+        'light-surface': '#F6F7F6',
+        'light-on-surface': '#0F1110',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#5C5F5E',
+        'light-outline': '#ECEFED',
+        'light-outline-variant': '#E1E3E2',
+        'dark-primary': '#7CFF9B',
+        'dark-on-primary': '#0B0D0C',
+        'dark-primary-container': '#7CFF9B',
+        'dark-on-primary-container': '#0B0D0C',
+        'dark-secondary-container': '#173121',
+        'dark-on-secondary-container': '#9EFFB5',
+        'dark-surface': '#0B0D0C',
+        'dark-on-surface': '#F2F5F3',
+        'dark-surface-container': '#141715',
+        'dark-on-surface-variant': '#A1A7A3',
+        'dark-outline': '#232825',
+        'dark-outline-variant': '#2E3531',
+        'dark-success': '#188C4B',
+        'dark-warning': '#8C7847',
+        'dark-error': '#CB5252',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'card-hover': '220ms',
+        'arrow-nudge': '200ms',
+        'button-press': '120ms',
+      },
+      transitionDelay: {
+        'card-hover': '0ms',
+        'arrow-nudge': '0ms',
+        'button-press': '0ms',
+      },
+      transitionTimingFunction: {
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'arrow-nudge': 'cubic-bezier(0.2, 0, 0, 1)',
+        'button-press': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .drawer-sheet {
+      box-shadow: 16px 0 40px -12px rgba(15, 17, 16, 0.14);
+    }
+    .dark .drawer-sheet {
+      box-shadow: 16px 0 40px -12px rgba(0, 0, 0, 0.65);
+    }
+    .mint-timer-card {
+      background: linear-gradient(155deg, rgba(124, 255, 155, 0.25) 0%, rgba(196, 255, 214, 0.15) 60%, #FFFFFF 100%);
+    }
+    .dark .mint-timer-card {
+      background: linear-gradient(155deg, rgba(124, 255, 155, 0.14) 0%, rgba(23, 49, 33, 0.35) 60%, #141715 100%);
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('captain-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased selection:bg-mint-end selection:text-light-on-surface transition-colors">
+  <!-- Mobile Viewport Container showing Left Side Menu Drawer open over dimmed background -->
+  <div class="relative min-h-[884px] bg-light-primary/20 dark:bg-dark-surface/80 flex" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Open Left-Side Drawer Panel -->
+    <aside aria-label="Captain side menu drawer" class="drawer-sheet w-full max-w-sm min-h-[884px] rounded-r-xl bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline dark:border-dark-outline p-gutter-lg flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-md">
+
+        <!-- Header: Captain Name, Role Pill, Theme Toggle & Close (×) Button -->
+        <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline dark:border-dark-outline">
+          <div class="flex items-center gap-gutter-sm">
+            <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Rohan Kapoor</h1>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-mint-soft dark:bg-dark-secondary-container text-mint-text dark:text-dark-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Captain</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <button id="theme-toggle-btn" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary active:scale-95 transition-transform">
+              <span id="theme-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+            </button>
+            <a href="../captain-main/CaptainDashboard.html" aria-label="Close drawer" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </a>
+          </div>
+        </header>
+
+        <!-- Working Hours Card -->
+        <section class="mint-timer-card rounded-xl border border-light-outline dark:border-dark-outline p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Working Hours</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-mint-soft dark:bg-dark-secondary-container text-mint-text dark:text-dark-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">On Shift</span>
+          </div>
+
+          <div class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="display-lg-mobile">02h 14m 38s</div>
+
+          <div class="grid grid-cols-3 gap-gutter-xs pt-gutter-xs border-t border-light-outline dark:border-dark-outline">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Started</span>
+              <span class="font-headline text-label-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-md">06:00 PM</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Today</span>
+              <span class="font-headline text-label-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-md">5h 42m</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Break</span>
+              <span class="font-headline text-label-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-md">15m</span>
+            </div>
+          </div>
+
+          <!-- Collapsible Shifts List -->
+          <div class="pt-gutter-xs">
+            <button id="toggle-shifts" type="button" aria-expanded="false" aria-controls="shifts-list" class="w-full flex items-center justify-between py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+              <span data-design-text-token="label-md">Shifts</span>
+              <span id="shifts-chevron" class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="shifts-list" class="flex flex-col gap-gutter-xs pt-gutter-xs" hidden>
+              <div class="flex items-center justify-between font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                <span>11:30 AM – 02:58 PM</span>
+                <span>3h 28m</span>
+              </div>
+              <div class="flex items-center justify-between font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                <span>06:00 PM – Active</span>
+                <span>2h 14m</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Collapsible Past Requests Card -->
+        <section class="rounded-xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-lg flex flex-col gap-gutter-sm">
+          <button id="toggle-past" type="button" aria-expanded="true" aria-controls="past-body" class="w-full flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Past Requests</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-mint-soft dark:bg-dark-secondary-container text-mint-text dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">14</span>
+            </div>
+            <span id="past-chevron" class="material-symbols-outlined text-title-md text-light-on-surface dark:text-dark-on-surface" aria-hidden="true">expand_less</span>
+          </button>
+
+          <div id="past-body" class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-light-outline dark:border-dark-outline">
+            <!-- Inline Auto-clear control -->
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Auto-clear:</span>
+              <div class="flex items-center gap-gutter-xs">
+                <input type="number" value="15" min="1" max="365" aria-label="Auto-clear days" class="w-14 rounded-full border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface dark:text-dark-on-surface text-center tabular-nums">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">days</span>
+                <button type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-headline text-label-sm">Save</button>
+              </div>
+            </div>
+
+            <!-- Compact 3-Column List (Table, Type, Time) -->
+            <div class="grid grid-cols-3 gap-gutter-xs pt-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant border-b border-light-outline dark:border-dark-outline pb-gutter-xs">
+              <span>Table</span>
+              <span>Type</span>
+              <span class="text-right">Time</span>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-xs font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <span class="font-headline">T1</span>
+              <span>Water</span>
+              <span class="text-right text-light-on-surface-variant dark:text-dark-on-surface-variant">7:42 PM</span>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-xs font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <span class="font-headline">T3</span>
+              <span>Bill</span>
+              <span class="text-right text-light-on-surface-variant dark:text-dark-on-surface-variant">7:28 PM</span>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-xs font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <span class="font-headline">T2</span>
+              <span>Menu</span>
+              <span class="text-right text-light-on-surface-variant dark:text-dark-on-surface-variant">7:15 PM</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Enable Alerts & Refresh Buttons -->
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" class="w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded-full bg-gradient-to-r from-mint-start to-mint-end text-light-on-primary-container dark:text-dark-on-primary-container font-headline text-label-md">
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-md">Enable Alerts</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Ready</span>
+          </button>
+          <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs" data-design-text-token="label-sm">Push notifications, vibration &amp; chime active</p>
+
+          <button type="button" onclick="location.reload()" class="w-full flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:border-light-primary dark:hover:border-dark-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-md">Refresh</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Full-Width Logout Pill Pinned at Very Bottom -->
+      <a href="../captain-login/CaptainLogin.html" class="w-full inline-flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-lg rounded-full bg-error text-light-on-primary font-headline text-label-lg hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg">Logout</span>
+      </a>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      var tShifts = document.getElementById('toggle-shifts');
+      var lShifts = document.getElementById('shifts-list');
+      var cShifts = document.getElementById('shifts-chevron');
+      if (tShifts && lShifts && cShifts) {
+        tShifts.addEventListener('click', function () {
+          var expanded = tShifts.getAttribute('aria-expanded') === 'true';
+          tShifts.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          lShifts.hidden = expanded;
+          cShifts.textContent = expanded ? 'expand_more' : 'expand_less';
+        });
+      }
+
+      var tPast = document.getElementById('toggle-past');
+      var bPast = document.getElementById('past-body');
+      var cPast = document.getElementById('past-chevron');
+      if (tPast && bPast && cPast) {
+        tPast.addEventListener('click', function () {
+          var expanded = tPast.getAttribute('aria-expanded') === 'true';
+          tPast.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          bPast.hidden = expanded;
+          cPast.textContent = expanded ? 'expand_more' : 'expand_less';
+        });
+      }
+
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var themeIcon = document.getElementById('theme-toggle-icon');
+      function syncThemeIcon() {
+        var isDark = document.documentElement.classList.contains('dark');
+        if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        if (themeBtn) themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+      syncThemeIcon();
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('captain-theme', isDark ? 'dark' : 'light');
+          } catch (e) {}
+          syncThemeIcon();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

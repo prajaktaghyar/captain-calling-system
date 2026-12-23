@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waiter Calling System</title>
+    <link rel="stylesheet" href="/static/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css?v=2">
+    <style>
+    :root{--g-bg:#eef7f0;--g-card:#fff;--g-ink:#0f2a1b;--g-line:#bfe3ca;--muted:#4d6657}
+    html.sg-dark{--g-bg:#0a1710;--g-card:#11241a;--g-ink:#e6f5ea;--g-line:#24492f;--muted:#9dbba7}
+    html,html body{background:var(--g-bg)!important;color:var(--g-ink)}
+    html .sg-navbar{background:#0d3b22!important;color:#fff;border:0;border-radius:0;width:100%;max-width:none;margin:0}
+    html .sg-navbar .navbar-brand,html .sg-navbar .navbar-brand span{color:#fff!important;font-family:Georgia,serif}
+    html .sg-logo-mark{background:#7cff9b;color:#0d3b22}
+    .awning{height:2.75rem;background:repeating-linear-gradient(90deg,#0b7a3e 0 2.5rem,#f7f3e8 2.5rem 5rem);mask:radial-gradient(1.25rem at 50% 0,#000 98%,#0000) 0 100%/2.5rem 1.25rem repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 1.25rem) no-repeat}
+    main h1,main h3{font-family:Georgia,"Times New Roman",serif}
+    main h1.sg-display{font-size:clamp(2.25rem,1.5rem + 3.5vw,3.75rem);color:var(--g-ink)}
+    main .sg-muted,footer.sg-muted{color:var(--muted)}
+    main .card{background:var(--g-card)!important;color:var(--g-ink);border:1px solid var(--g-line)!important;outline:1px solid var(--g-line);outline-offset:-.6rem;border-radius:.75rem!important;text-align:center}
+    main .card .d-flex.justify-content-between{justify-content:center!important}
+    main .sg-arrow{display:none}
+    main .btn-dark,main .btn-mint{background:#0b7a3e!important;border-color:#0b7a3e!important;color:#fff!important}
+    </style>
+</head>
+<body>
+    <div class="d-flex flex-column min-vh-100">
+        <!-- Floating Pill Top Bar -->
+        <nav class="navbar sg-navbar">
+            <a href="/" class="navbar-brand">
+                <span class="sg-logo-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/>
+                    </svg>
+                </span>
+                <span id="portal-brand">Waiter Calling System</span>
+            </a>
+
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-success d-none d-sm-inline-flex align-items-center gap-1 px-3 py-2">
+                    <span style="width:7px;height:7px;border-radius:99px;background:#07833E;display:inline-block;"></span>
+                    System Online — Local Wi-Fi
+                </span>
+                <button type="button" class="sg-icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+                <a href="/api/health" class="sg-icon-btn text-decoration-none" title="Health Check" aria-label="Health Check">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                </a>
+                <a href="/docs" class="sg-icon-btn text-decoration-none" title="API Docs" aria-label="API Docs">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="8" y1="13" x2="16" y2="13"/>
+                        <line x1="8" y1="17" x2="13" y2="17"/>
+                    </svg>
+                </a>
+            </div>
+        </nav>
+
+        <div class="awning" aria-hidden="true"></div>
+
+        <!-- Center Content -->
+        <main class="container py-4 sg-enter" style="max-width: 980px;">
+            <div class="text-center mb-5">
+                <span class="badge bg-secondary mb-3 px-3 py-2">Offline-ready floor coordination</span>
+                <h1 class="sg-display mb-2">Welcome to the floor</h1>
+                <p class="sg-muted fs-6 mb-0">Choose your station. It works on the restaurant Wi-Fi, with no internet needed.</p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <!-- Admin Card -->
+                <div class="col-md-6">
+                    <div class="card sg-lift sg-portal-admin-glow h-100">
+                        <div class="card-body d-flex flex-column p-4 p-lg-5">
+                            <div class="d-flex justify-content-between align-items-start mb-4">
+                                <span class="sg-logo-mark" style="background:#0F1110;color:#7CFF9B;box-shadow:0 10px 24px -8px rgba(15,17,16,0.35);">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                                        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                                        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                                        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                                    </svg>
+                                </span>
+                                <span class="sg-arrow" aria-hidden="true">&#8599;</span>
+                            </div>
+                            <h3 class="fw-bold mb-2" style="letter-spacing:-0.02em;">Admin Dashboard</h3>
+                            <p class="sg-muted flex-grow-1 mb-4">
+                                Manage zones, tables, captains, live requests, response metrics, and one-time smartphone authorization.
+                            </p>
+                            <a href="/admin/" class="btn btn-dark btn-lg w-100">Open Admin</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Captain Card -->
+                <div class="col-md-6">
+                    <div class="card sg-lift sg-portal-captain-glow h-100">
+                        <div class="card-body d-flex flex-column p-4 p-lg-5">
+                            <div class="d-flex justify-content-between align-items-start mb-4">
+                                <span class="sg-logo-mark">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                                    </svg>
+                                </span>
+                                <span class="sg-arrow" aria-hidden="true">&#8599;</span>
+                            </div>
+                            <h3 class="fw-bold mb-2" style="letter-spacing:-0.02em;">Captain Dashboard</h3>
+                            <p class="sg-muted flex-grow-1 mb-4">
+                                Claim dining zones (FCFS), respond to real-time ESP32 table calls, track shifts, and toggle breaks.
+                            </p>
+                            <a href="/captain/" class="btn btn-mint btn-lg w-100">Open Captain</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Minimal Footer -->
+        <footer class="mt-auto text-center py-4 small sg-muted">
+            Works offline on local Wi-Fi &middot; Powered by ESP32
+        </footer>
+    </div>
+
+    <script src="/static/vendor/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/api.js?v=2"></script>
+    <script>
+        fetch("/api/public/branding")
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+                if (data && data.restaurant_name) {
+                    document.getElementById("portal-brand").textContent = data.restaurant_name;
+                    document.title = data.restaurant_name;
+                }
+            })
+            .catch(() => {});
+    </script>
+</body>
+</html>

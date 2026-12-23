@@ -1,0 +1,425 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spice Garden — Captain Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mint-start': '#7CFF9B',
+        'mint-end': '#C4FFD6',
+        'mint-soft': '#E6F5E4',
+        'mint-text': '#006D31',
+        'success': '#07833E',
+        'warning': '#856F3B',
+        'error': '#BA1A1A',
+        'light-primary': '#0F1110',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7CFF9B',
+        'light-on-primary-container': '#0F1110',
+        'light-secondary-container': '#C4FFD6',
+        'light-on-secondary-container': '#00210A',
+        'light-surface': '#F6F7F6',
+        'light-on-surface': '#0F1110',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#5C5F5E',
+        'light-outline': '#ECEFED',
+        'light-outline-variant': '#E1E3E2',
+        'dark-primary': '#7CFF9B',
+        'dark-on-primary': '#0B0D0C',
+        'dark-primary-container': '#7CFF9B',
+        'dark-on-primary-container': '#0B0D0C',
+        'dark-secondary-container': '#173121',
+        'dark-on-secondary-container': '#9EFFB5',
+        'dark-surface': '#0B0D0C',
+        'dark-on-surface': '#F2F5F3',
+        'dark-surface-container': '#141715',
+        'dark-on-surface-variant': '#A1A7A3',
+        'dark-outline': '#232825',
+        'dark-outline-variant': '#2E3531',
+        'dark-success': '#188C4B',
+        'dark-warning': '#8C7847',
+        'dark-error': '#CB5252',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'card-hover': '220ms',
+        'arrow-nudge': '200ms',
+        'button-press': '120ms',
+      },
+      transitionDelay: {
+        'card-hover': '0ms',
+        'arrow-nudge': '0ms',
+        'button-press': '0ms',
+      },
+      transitionTimingFunction: {
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'arrow-nudge': 'cubic-bezier(0.2, 0, 0, 1)',
+        'button-press': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .captain-card {
+      box-shadow: 0 8px 24px -10px rgba(15, 17, 16, 0.05);
+      transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .dark .captain-card {
+      box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.5);
+    }
+    .captain-card:active {
+      transform: scale(0.985);
+    }
+
+    .claimed-by-me-card {
+      background: linear-gradient(155deg, rgba(124, 255, 155, 0.22) 0%, rgba(196, 255, 214, 0.14) 55%, #FFFFFF 100%);
+      border-color: #0F1110;
+      box-shadow: 0 12px 28px -12px rgba(124, 255, 155, 0.45);
+    }
+    .dark .claimed-by-me-card {
+      background: linear-gradient(155deg, rgba(124, 255, 155, 0.14) 0%, rgba(23, 49, 33, 0.35) 55%, #141715 100%);
+      border-color: #7CFF9B;
+      box-shadow: 0 12px 28px -12px rgba(124, 255, 155, 0.2);
+    }
+
+    .locked-zone-card {
+      background-color: #F0F1F0;
+      color: #5C5F5E;
+    }
+    .dark .locked-zone-card {
+      background-color: #101311;
+      color: #A1A7A3;
+    }
+
+    .overdue-card {
+      background-color: rgba(186, 26, 26, 0.035);
+      box-shadow: inset 0 0 0 1.5px rgba(186, 26, 26, 0.35), 0 10px 24px -10px rgba(186, 26, 26, 0.22);
+    }
+    .dark .overdue-card {
+      background-color: rgba(203, 82, 82, 0.08);
+      box-shadow: inset 0 0 0 1.5px rgba(203, 82, 82, 0.5), 0 10px 24px -10px rgba(203, 82, 82, 0.2);
+    }
+
+    .badge-amber { background-color: #FAF3E3; color: #6B5624; }
+    .dark .badge-amber { background-color: #2A2416; color: #E5C98B; }
+    .badge-red { background-color: rgba(186, 26, 26, 0.12); color: #BA1A1A; }
+    .dark .badge-red { background-color: rgba(203, 82, 82, 0.18); color: #FFB4AB; }
+
+    .drawer-panel {
+      transition: transform 240ms cubic-bezier(0.2, 0, 0, 1), opacity 200ms ease-out;
+    }
+    .drawer-closed { transform: translateX(-110%); opacity: 0; pointer-events: none; }
+    .drawer-open { transform: translateX(0); opacity: 1; pointer-events: auto; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .captain-card, .drawer-panel { transition: none !important; transform: none !important; }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('captain-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased selection:bg-mint-end selection:text-light-on-surface transition-colors">
+  <div class="min-h-[884px] flex flex-col px-gutter-md py-gutter-md max-w-2xl mx-auto gap-gutter-lg pb-section" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Minimal Top Bar: Hamburger Left, Restaurant Name, Theme Toggle + Live Mint Pill Right -->
+    <header class="flex items-center justify-between gap-gutter-sm py-gutter-xs">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="drawer-open-btn" type="button" aria-label="Open captain menu" aria-expanded="false" aria-controls="captain-drawer" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface active:scale-95 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+        <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Spice Garden</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="theme-toggle-btn" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary active:scale-95 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span id="theme-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+        </button>
+
+        <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-mint-soft dark:bg-dark-secondary-container text-mint-text dark:text-dark-on-secondary-container">
+          <span class="w-2 h-2 rounded-full bg-success dark:bg-dark-success shrink-0" aria-hidden="true"></span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Live</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Time-Based Greeting -->
+    <section class="flex flex-col gap-gutter-xs">
+      <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg-mobile">Good Evening, Rohan!</h1>
+    </section>
+
+    <!-- Single Sleek "Online / Go Offline" Card -->
+    <section class="captain-card rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline p-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <span id="shift-status-badge" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-mint-soft dark:bg-dark-secondary-container text-mint-text dark:text-dark-on-secondary-container font-headline text-label-md" data-design-text-token="label-md">
+          <span id="shift-status-dot" class="w-2 h-2 rounded-full bg-success dark:bg-dark-success" aria-hidden="true"></span>
+          <span id="shift-status-text">Online</span>
+        </span>
+        <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Shift active</span>
+      </div>
+
+      <label class="relative inline-flex items-center cursor-pointer shrink-0">
+        <input id="shift-toggle" type="checkbox" checked class="sr-only peer" aria-label="Toggle Online or Break status">
+        <div class="w-12 h-7 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant peer-checked:bg-light-primary dark:peer-checked:bg-dark-primary transition-colors after:content-[&#39;&#39;] after:absolute after:top-1 after:left-1 after:bg-light-surface-container dark:after:bg-dark-on-primary after:rounded-full after:h-5 after:w-5 after:transition-transform peer-checked:after:translate-x-5"></div>
+      </label>
+    </section>
+
+    <!-- Zones (First Come, First Served) -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Zones (First Come, First Served)</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+        <!-- Claimed by me -->
+        <article class="captain-card claimed-by-me-card rounded-xl border p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Zone 1</h3>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-secondary-container border border-light-primary dark:border-dark-primary text-light-on-surface dark:text-dark-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Yours</span>
+          </div>
+          <p class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">Tables T1 – T4</p>
+          <button type="button" class="w-full py-gutter-sm px-gutter-md rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-primary dark:border-dark-primary text-light-on-surface dark:text-dark-on-surface font-headline text-label-md active:scale-95 transition-transform">
+            <span data-design-text-token="label-md">Release</span>
+          </button>
+        </article>
+
+        <!-- Free zone -->
+        <article class="captain-card rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Patio</h3>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-mint-soft dark:bg-dark-secondary-container text-mint-text dark:text-dark-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Free</span>
+          </div>
+          <p class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">Tables T9 – T12</p>
+          <button type="button" class="w-full py-gutter-sm px-gutter-md rounded-full bg-gradient-to-r from-mint-start to-mint-end text-light-on-primary-container dark:text-dark-on-primary-container font-headline text-label-md active:scale-95 transition-transform">
+            <span data-design-text-token="label-md">Claim Zone</span>
+          </button>
+        </article>
+
+        <!-- Claimed by another captain -->
+        <article class="locked-zone-card rounded-xl border border-light-outline dark:border-dark-outline p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-headline text-headline-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="headline-md">Zone 2</h3>
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">lock</span>
+          </div>
+          <p class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">Tables T5 – T8</p>
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Attended by Priya</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Assigned to Me -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Assigned to Me</h2>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-mint-soft dark:bg-dark-secondary-container text-mint-text dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2 Active</span>
+      </div>
+
+      <!-- Overdue Escalated Call -->
+      <article class="captain-card overdue-card rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-14 h-14 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-error dark:border-dark-error flex items-center justify-center font-display text-headline-md text-error dark:text-dark-error tabular-nums shrink-0" data-design-text-token="headline-md">T4</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Call Waiter</span>
+                <span class="badge-red px-gutter-sm py-gutter-xs rounded-full font-headline text-label-sm" data-design-text-token="label-sm">OVERDUE</span>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">Zone 1 · 2m 15s ago</span>
+            </div>
+          </div>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">ESP32 button press — guest requesting assistance.</p>
+        <button type="button" class="w-full py-gutter-md px-gutter-lg rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-headline text-label-lg active:scale-95 transition-transform">
+          <span data-design-text-token="label-lg">Mark Completed</span>
+        </button>
+      </article>
+
+      <!-- Standard Assigned Call -->
+      <article class="captain-card rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-14 h-14 rounded-full bg-mint-soft dark:bg-dark-secondary-container flex items-center justify-center font-display text-headline-md text-mint-text dark:text-dark-on-secondary-container tabular-nums shrink-0" data-design-text-token="headline-md">T2</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Bill</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">Zone 1 · 35s ago</span>
+            </div>
+          </div>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Bring card terminal to table.</p>
+        <button type="button" class="w-full py-gutter-md px-gutter-lg rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-headline text-label-lg active:scale-95 transition-transform">
+          <span data-design-text-token="label-lg">Mark Completed</span>
+        </button>
+      </article>
+    </section>
+
+    <!-- Open Requests -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Open Requests</h2>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">1 Waiting</span>
+      </div>
+
+      <article class="captain-card rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-14 h-14 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex items-center justify-center font-display text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums shrink-0" data-design-text-token="headline-md">T11</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Water</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">Patio · 18s ago</span>
+            </div>
+          </div>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">2 bottles chilled water requested.</p>
+        <button type="button" class="w-full py-gutter-md px-gutter-lg rounded-full bg-gradient-to-r from-mint-start to-mint-end text-light-on-primary-container dark:text-dark-on-primary-container font-headline text-label-lg active:scale-95 transition-transform">
+          <span data-design-text-token="label-lg">Accept</span>
+        </button>
+      </article>
+    </section>
+
+  </div>
+
+  <!-- Interactive Left-Side Collapsible Drawer (links to full Screen 3 view too) -->
+  <div id="drawer-backdrop" class="fixed inset-0 bg-light-primary/25 dark:bg-dark-surface/75 z-40" hidden></div>
+  <aside id="captain-drawer" aria-label="Captain navigation drawer" class="drawer-panel drawer-closed fixed top-0 left-0 bottom-0 w-80 max-w-full rounded-r-xl bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline dark:border-dark-outline p-gutter-lg shadow-xl z-50 flex flex-col justify-between overflow-y-auto">
+    <div class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Rohan Kapoor</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-mint-soft dark:bg-dark-secondary-container text-mint-text dark:text-dark-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Captain</span>
+        </div>
+        <button id="drawer-close-btn" type="button" aria-label="Close captain menu" class="w-9 h-9 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Live Shift Timer</span>
+        <span class="font-display text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">02h 14m 38s</span>
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">Started 06:00 PM · Today 5h 42m</span>
+      </div>
+
+      <a href="../captain-drawer/CaptainDrawer.html" class="w-full py-gutter-sm px-gutter-md rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-center font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+        Open Full Drawer View
+      </a>
+    </div>
+
+    <a href="../captain-login/CaptainLogin.html" class="w-full inline-flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-lg rounded-full bg-error text-light-on-primary font-headline text-label-lg">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+      <span data-design-text-token="label-lg">Logout</span>
+    </a>
+  </aside>
+
+  <script>
+    (function () {
+      var drawer = document.getElementById('captain-drawer');
+      var backdrop = document.getElementById('drawer-backdrop');
+      var openBtn = document.getElementById('drawer-open-btn');
+      var closeBtn = document.getElementById('drawer-close-btn');
+      function setDrawer(open) {
+        if (!drawer || !backdrop || !openBtn) return;
+        drawer.classList.toggle('drawer-open', open);
+        drawer.classList.toggle('drawer-closed', !open);
+        backdrop.hidden = !open;
+        openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      if (openBtn) openBtn.addEventListener('click', function () { setDrawer(true); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { setDrawer(false); });
+      if (backdrop) backdrop.addEventListener('click', function () { setDrawer(false); });
+
+      var toggle = document.getElementById('shift-toggle');
+      var badge = document.getElementById('shift-status-badge');
+      var dot = document.getElementById('shift-status-dot');
+      var text = document.getElementById('shift-status-text');
+      if (toggle && badge && dot && text) {
+        toggle.addEventListener('change', function () {
+          if (toggle.checked) {
+            badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-mint-soft dark:bg-dark-secondary-container text-mint-text dark:text-dark-on-secondary-container font-headline text-label-md';
+            dot.className = 'w-2 h-2 rounded-full bg-success dark:bg-dark-success';
+            text.textContent = 'Online';
+          } else {
+            badge.className = 'badge-amber inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full font-headline text-label-md';
+            dot.className = 'w-2 h-2 rounded-full bg-warning dark:bg-dark-warning';
+            text.textContent = 'Offline / Break';
+          }
+        });
+      }
+
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var themeIcon = document.getElementById('theme-toggle-icon');
+      function syncThemeIcon() {
+        var isDark = document.documentElement.classList.contains('dark');
+        if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        if (themeBtn) themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+      syncThemeIcon();
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('captain-theme', isDark ? 'dark' : 'light');
+          } catch (e) {}
+          syncThemeIcon();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spice Garden — Waiter Calling System Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mint-start': '#7CFF9B',
+        'mint-end': '#C4FFD6',
+        'mint-soft': '#E6F5E4',
+        'mint-text': '#006D31',
+        'success': '#07833E',
+        'warning': '#856F3B',
+        'error': '#BA1A1A',
+        'light-primary': '#0F1110',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7CFF9B',
+        'light-on-primary-container': '#0F1110',
+        'light-secondary-container': '#C4FFD6',
+        'light-on-secondary-container': '#00210A',
+        'light-surface': '#F6F7F6',
+        'light-on-surface': '#0F1110',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#5C5F5E',
+        'light-outline': '#ECEFED',
+        'light-outline-variant': '#E1E3E2',
+        'dark-primary': '#7CFF9B',
+        'dark-on-primary': '#0B0D0C',
+        'dark-primary-container': '#7CFF9B',
+        'dark-on-primary-container': '#0B0D0C',
+        'dark-secondary-container': '#173121',
+        'dark-on-secondary-container': '#9EFFB5',
+        'dark-surface': '#0B0D0C',
+        'dark-on-surface': '#F2F5F3',
+        'dark-surface-container': '#141715',
+        'dark-on-surface-variant': '#A1A7A3',
+        'dark-outline': '#232825',
+        'dark-outline-variant': '#2E3531',
+        'dark-success': '#188C4B',
+        'dark-warning': '#8C7847',
+        'dark-error': '#CB5252',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'card-hover': '220ms',
+        'arrow-nudge': '200ms',
+        'button-press': '120ms',
+      },
+      transitionDelay: {
+        'card-hover': '0ms',
+        'arrow-nudge': '0ms',
+        'button-press': '0ms',
+      },
+      transitionTimingFunction: {
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'arrow-nudge': 'cubic-bezier(0.2, 0, 0, 1)',
+        'button-press': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .portal-card {
+      box-shadow: 0 8px 28px -10px rgba(15, 17, 16, 0.05);
+      transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms cubic-bezier(0.2, 0, 0, 1), border-color 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .portal-card:hover,
+    .portal-card:focus-within {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 48px -14px rgba(124, 255, 155, 0.38), 0 8px 24px -10px rgba(15, 17, 16, 0.06);
+      border-color: #C4FFD6;
+    }
+
+    .admin-mint-glow {
+      background: radial-gradient(75% 100% at 50% 0%, rgba(124, 255, 155, 0.34) 0%, rgba(196, 255, 214, 0.16) 45%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    .mint-logo-glow {
+      box-shadow: 0 6px 18px -4px rgba(124, 255, 155, 0.55);
+    }
+
+    .mint-btn-glow:hover {
+      box-shadow: 0 10px 24px -6px rgba(124, 255, 155, 0.65);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .portal-card,
+      .portal-card * {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased selection:bg-mint-end selection:text-light-on-surface">
+  <div class="min-h-[1024px] flex flex-col justify-between px-gutter-lg py-gutter-lg md:px-gutter-xl md:py-gutter-xl max-w-5xl mx-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Top Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <!-- Left: Circular Mint Logo Mark + Editable Restaurant Name -->
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-mint-start to-mint-end mint-logo-glow flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3C12 8.2 15.8 12 21 12C15.8 12 12 15.8 12 21C12 15.8 8.2 12 3 12C8.2 12 12 8.2 12 3Z" fill="#0F1110"></path>
+          </svg>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span id="brand-name" contenteditable="true" spellcheck="false" role="textbox" aria-label="Restaurant brand name" title="Click to edit restaurant name" class="font-headline text-title-md text-light-on-surface rounded-sm px-gutter-xs py-gutter-xs outline-none focus-visible:ring-2 focus-visible:ring-light-primary hover:bg-light-surface-container transition-colors" data-design-text-token="title-md">Spice Garden</span>
+        </div>
+      </div>
+
+      <!-- Right: Status Pill + Two Circular Icon Buttons -->
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-surface-container border border-light-outline text-light-on-surface">
+          <span class="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">System Online — Local Wi-Fi</span>
+        </span>
+
+        <!-- COMPONENT: button-icon (Health) -->
+        <button id="btn-health" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Health" title="Health" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container border border-light-outline text-light-on-surface transition-transform duration-button-press ease-button-press hover:-translate-y-0.5 hover:border-light-outline-variant active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitor_heart</span>
+        </button>
+
+        <!-- COMPONENT: button-icon (API Docs) -->
+        <button id="btn-api-docs" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="API Docs" title="API Docs" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container border border-light-outline text-light-on-surface transition-transform duration-button-press ease-button-press hover:-translate-y-0.5 hover:border-light-outline-variant active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Centered Portal Selection -->
+    <main class="flex flex-col items-center justify-center py-section gap-section">
+      <!-- Display Heading & Subtitle -->
+      <section class="flex flex-col items-center text-center gap-gutter-md max-w-xl">
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Choose Your Portal</h1>
+        <!-- COMPONENT: typography-body -->
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">Offline-ready restaurant floor coordination</p>
+      </section>
+
+      <!-- Two Balanced Interactive Portal Cards -->
+      <section aria-label="Portal options" class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 items-stretch gap-gutter-xl">
+
+        <!-- 1. Admin Dashboard Card -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="portal-card group relative overflow-hidden rounded-xl bg-light-surface-container border border-light-outline p-gutter-xl flex flex-col justify-between gap-section h-full cursor-pointer">
+          <!-- Subtle Mint-Glow Top Highlight -->
+          <div class="admin-mint-glow pointer-events-none absolute inset-x-0 top-0 h-28" aria-hidden="true"></div>
+
+          <div class="relative flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-mint-soft text-mint-text" aria-hidden="true">
+                  <span class="material-symbols-outlined text-title-md">tune</span>
+                </span>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Admin Dashboard</h2>
+              </div>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant transition-transform duration-arrow-nudge ease-arrow-nudge group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-light-on-surface" aria-hidden="true">north_east</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+              Manage zones, tables, captains, live requests &amp; devices
+            </p>
+          </div>
+
+          <footer class="relative">
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-headline text-label-lg transition-transform duration-button-press ease-button-press hover:-translate-y-0.5 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Open Admin</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- 2. Captain Dashboard Card -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="portal-card group relative overflow-hidden rounded-xl bg-light-surface-container border border-light-outline p-gutter-xl flex flex-col justify-between gap-section h-full cursor-pointer">
+          <div class="relative flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface border border-light-outline text-light-on-surface" aria-hidden="true">
+                  <span class="material-symbols-outlined text-title-md">notifications_active</span>
+                </span>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Captain Dashboard</h2>
+              </div>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant transition-transform duration-arrow-nudge ease-arrow-nudge group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-light-on-surface" aria-hidden="true">north_east</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+              Claim zones (FCFS), respond to ESP32 table calls &amp; track shifts
+            </p>
+          </div>
+
+          <footer class="relative">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="mint-btn-glow inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-full bg-gradient-to-r from-mint-start to-mint-end text-light-on-primary-container font-headline text-label-lg transition-transform duration-button-press ease-button-press hover:-translate-y-0.5 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Open Captain</span>
+            </button>
+          </footer>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- Bottom Subtle Footer -->
+    <footer class="flex items-center justify-center text-center pt-gutter-md">
+      <!-- COMPONENT: typography-label -->
+      <p data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Works offline on local Wi-Fi · Powered by ESP32</p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var brandEl = document.getElementById('brand-name');
+      if (!brandEl) return;
+
+      try {
+        var saved = localStorage.getItem('spice_garden_brand_name');
+        if (saved && saved.trim().length > 0) {
+          brandEl.textContent = saved.trim();
+        }
+      } catch (e) {}
+
+      brandEl.addEventListener('blur', function () {
+        var val = brandEl.textContent.trim();
+        if (!val) {
+          val = 'Spice Garden';
+          brandEl.textContent = val;
+        }
+        try {
+          localStorage.setItem('spice_garden_brand_name', val);
+        } catch (e) {}
+      });
+
+      brandEl.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          brandEl.blur();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

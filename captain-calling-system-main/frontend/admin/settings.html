@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings — Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css?v=2">
+    <style>
+    :root{--g-bg:#eef7f0;--g-card:#fff;--g-ink:#0f2a1b;--g-soft:#dcf5e3;--g-line:#bfe3ca;--g:#0b7a3e;--mint:#7cff9b}
+    html.sg-dark{--g-bg:#0a1710;--g-card:#11241a;--g-ink:#e6f5ea;--g-soft:#173524;--g-line:#24492f;--g:#4fd88a}
+    html,html body{background:var(--g-bg)!important;color:var(--g-ink)}
+    html .sg-navbar{background:#0d3b22!important;color:#fff}
+    html .sg-logo-mark,html .sg-logo-mark-sm{background:var(--mint);color:#0d3b22}
+    #admin-page-content{color:var(--g-ink)}
+    #admin-page-content .card{background:var(--g-card);color:var(--g-ink);border:1px solid var(--g-line);border-radius:1.25rem}
+    #admin-page-content .btn-mint,#admin-page-content .btn-dark{background:#0b7a3e;border-color:#0b7a3e;color:#fff}
+    #admin-page-content .meter{display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(120deg,#0d3b22,#0b7a3e);color:#fff;border-radius:1.25rem;overflow:hidden}
+    .meter>div{padding:1.25rem;border-left:1px solid #ffffff2e}
+    .meter b{display:block;font-size:2.75rem;line-height:1;color:var(--mint);font-variant-numeric:tabular-nums}
+    #admin-page-content .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;background:var(--g-soft);border-radius:1.25rem;padding:1.25rem 1.25rem 1.25rem 2.5rem}
+    .steps li{padding-right:.5rem}
+    .steps li::marker{color:var(--g);font-weight:800}
+    #table-devices-list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(22rem,100%),1fr));gap:1rem!important;padding:0}
+    #table-devices-list>.text-center{grid-column:1/-1}
+    #table-devices-list>.card{border-left:.5rem solid var(--g-line)!important}
+    #table-devices-list>.card:has(.bg-success){border-left-color:var(--g)!important}
+    #table-devices-list>.card.border-warning{border-color:#d99a1c!important}
+    #table-devices-list>.card.border-danger{border-color:#d63a3a!important;box-shadow:0 0 0 4px #d63a3a40}
+    #table-devices-list .badge.bg-success,#table-devices-list .badge.bg-primary{background:var(--g-soft)!important;color:var(--g)}
+    #table-devices-list .row>*{width:100%}
+    @media (max-width:640px){#admin-page-content .meter{grid-template-columns:1fr 1fr}#admin-page-content .steps{grid-template-columns:1fr}}
+    /* fluid sizing: scales from phone to desktop */
+    #admin-page-content{max-width:1200px!important;padding-inline:clamp(.75rem,3vw,1.5rem);overflow-wrap:anywhere}
+    #admin-page-content h1{font-size:clamp(1.75rem,1.2rem + 2.4vw,2.75rem)}
+    .meter>div{min-width:0}
+    #admin-page-content .meter>div{padding:clamp(.75rem,2vw,1.25rem)}
+    .meter b{font-size:clamp(2rem,1.3rem + 2.6vw,3rem)}
+    .meter span{font-size:clamp(.8rem,.75rem + .25vw,.95rem)}
+    #table-devices-list{grid-template-columns:repeat(auto-fill,minmax(min(22rem,100%),1fr))}
+    #table-devices-list>*{min-width:0}
+    #table-devices-list .card-body{padding:clamp(1rem,2.5vw,1.5rem)}
+    @media (max-width:860px){#admin-page-content .steps{grid-template-columns:1fr}}
+    @media (max-width:640px){
+      #admin-page-content>.d-flex>.btn{width:100%}
+      #admin-page-content .btn{min-height:2.75rem}
+      #admin-page-content .form-control,#admin-page-content .form-select{min-height:2.75rem;font-size:16px}
+      #table-devices-list .card-body>div:first-child>.btn{width:100%}
+      #table-devices-list .card-body>div:first-child>div{width:100%}
+    }
+    /* restaurant: awning, menu lettering, table cards */
+    #admin-page-content h1,#admin-page-content h2,.meter b{font-family:Georgia,"Times New Roman",serif}
+    #admin-page-content::before{content:"";display:block;height:2.25rem;margin-bottom:1.5rem;background:repeating-linear-gradient(90deg,#0b7a3e 0 2.5rem,#f7f3e8 2.5rem 5rem);mask:radial-gradient(1.25rem at 50% 0,#000 98%,#0000) 0 100%/2.5rem 1.25rem repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 1.25rem) no-repeat}
+    #table-devices-list>.card{outline:1px solid var(--g-line);outline-offset:-.45rem;border-radius:.6rem!important}
+        /* settings page */
+    #admin-page-content h1{margin-bottom:1.5rem;text-align:center}
+    #admin-page-content .card-header{background:var(--g-soft)!important;color:var(--g-ink);padding:1rem 1.5rem}
+    #admin-page-content .card-body{padding:clamp(1rem,3vw,2rem)}
+    #admin-page-content .card-header,#admin-page-content .card{overflow:hidden}
+    #admin-page-content .form-control{background:var(--g-card);color:var(--g-ink)}
+    #admin-page-content .form-text,#admin-page-content .text-muted{color:var(--sg-muted)!important}
+    #admin-page-content .form-check-input:checked{background-color:#0b7a3e;border-color:#0b7a3e}
+    #admin-page-content .btn-outline-primary,#admin-page-content .btn-outline-success{color:var(--g);border-color:var(--g)}
+    #admin-page-content .btn-outline-primary:hover,#admin-page-content .btn-outline-success:hover{background:#0b7a3e;color:#fff}
+    @media (max-width:640px){#app-settings-form .btn,#export-attendance-btn,#export-requests-btn{width:100%}}
+    </style>
+</head>
+<body>
+    <div id="admin-shell-mount"></div>
+
+    <div id="admin-page-content" class="container pb-5 d-none" style="max-width: 1200px;">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="sg-display">Restaurant Settings</h1>
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white fw-semibold">General &amp; Floor Settings</div>
+                    <div class="card-body">
+                        <form id="app-settings-form">
+                            <div class="mb-3">
+                                <label for="setting-restaurant-name" class="form-label fw-semibold">Restaurant Name</label>
+                                <input type="text" id="setting-restaurant-name" class="form-control" minlength="1" maxlength="120" required placeholder="e.g. Spice Garden Restaurant">
+                                <div class="form-text">Displayed on the Main Portal, Admin Dashboard, and Captain Dashboard.</div>
+                            </div>
+
+                            <hr>
+
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" role="switch" id="setting-auto-release-logout">
+                                <label class="form-check-label fw-semibold" for="setting-auto-release-logout">
+                                    Auto-release zone when a captain logs out
+                                </label>
+                                <div class="form-text">
+                                    When enabled, any zone claimed by a captain is automatically freed when they tap Logout so another captain can claim it right away.
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="setting-escalation-seconds" class="form-label fw-semibold">Unanswered Call Escalation (seconds)</label>
+                                    <input type="number" id="setting-escalation-seconds" class="form-control" min="0" max="3600" value="60" required>
+                                    <div class="form-text">If a call stays pending past this time, it turns red and alerts all online captains. Set <strong>0</strong> to disable.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="setting-break-release-minutes" class="form-label fw-semibold">Auto-Release Zone on Break (minutes)</label>
+                                    <input type="number" id="setting-break-release-minutes" class="form-control" min="0" max="240" value="15" required>
+                                    <div class="form-text">Frees a captain's zones if they stay offline/on break longer than this. Set <strong>0</strong> to disable.</div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-dark">Save Settings</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Data Export (CSV) -->
+                <div class="card shadow-sm mt-4">
+                    <div class="card-header bg-white fw-semibold">Data Export (CSV / Excel)</div>
+                    <div class="card-body">
+                        <p class="small text-muted mb-3">Download staff attendance (working hours &amp; shifts) or table call logs for reporting and payroll.</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button" id="export-attendance-btn" class="btn btn-outline-primary">
+                                Download Attendance CSV
+                            </button>
+                            <button type="button" id="export-requests-btn" class="btn btn-outline-success">
+                                Download Calls CSV
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/vendor/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/api.js?v=2"></script>
+    <script src="/admin/admin_common.js?v=3"></script>
+    <script src="/admin/admin_settings.js"></script>
+</body>
+</html>

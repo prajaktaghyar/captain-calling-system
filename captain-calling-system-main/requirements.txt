@@ -1,0 +1,21 @@
+# Web Framework & Server
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+
+# Database & ORM (PostgreSQL)
+sqlalchemy==2.0.40
+psycopg[binary]==3.2.6
+
+# Configuration & Validation
+pydantic==2.11.3
+pydantic-settings==2.9.1
+email-validator==2.2.0
+
+# Authentication & Security
+bcrypt==4.3.0
+PyJWT==2.10.1
+python-multipart==0.0.20
+
+# Testing
+pytest==8.3.5
+httpx==0.28.1
